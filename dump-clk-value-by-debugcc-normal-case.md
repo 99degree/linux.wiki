@@ -1,4 +1,5 @@
-`                                            l3_clk: 646.092800MHz (646092800Hz)
+> 
+                                            l3_clk: 646.092800MHz (646092800Hz)
                                          pwrcl_clk: 1516.805696MHz (1516805696Hz)
                                         perfcl_clk: off
                               disp_cc_mdss_ahb_clk: 19.198384MHz (19198384Hz)
