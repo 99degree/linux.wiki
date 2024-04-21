@@ -1,3 +1,4 @@
+#+BEGIN_EXAMPLE
 /home/user # media-ctl -p
 Media controller API version 6.9.0
 
@@ -384,3 +385,4 @@ Device topology
                 -> "msm_csiphy2":0 [ENABLED,IMMUTABLE]
 
 /home/user #
+#+END_EXAMPLE
