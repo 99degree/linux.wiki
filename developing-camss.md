@@ -15,10 +15,16 @@ generally speaking camss depends on isp version, aka, 8x19 is of early generatio
 sm7125 is v1.2.2, the init reg can get from  location:
 > drivers/media/platform/msm/camera/cam_sensor_module/cam_csiphy/include/cam_csiphy_1_2_2_hwreg.h
 
+## check v4l dumps
+
+
 ## clk of camss
 refer to https://github.com/99degree/linux/wiki/dump-clk-value-by-debugcc to get running clk rates.
 refer to  drivers/clk/qcom/camcc-atoll.c to get all needed clk speeds
 
 Put all needed clk rates into camss.c struct copied from sdm845.
+
+## verify with v4l2-util
+https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 
 Done!
