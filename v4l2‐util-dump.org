@@ -392,7 +392,7 @@ joyeuse:/ #
 #+BEGIN_EXAMPLE 
 
 /home/user #   media-ctl --reset
-bdev4 -c test_pattern=9
+ v4l2-ctl -d /dev/v4l-subdev4 -c test_pattern=9
  v4l2-ctl -d /dev/v4l-subdev5 -c test_pattern=9
  v4l2-ctl -d /dev/v4l-subdev6 -c test_pattern=9
  yavta -B capture-mplane --capture=3 -n 3 -f SRGGB10P -s 4608x2592 /dev/video0/home/user #   media-ctl -V '"msm_csid0":0[fmt:SRGGB10/4608x2592 field:none]'
