@@ -27,7 +27,7 @@ Put all needed clk rates into camss.c struct copied from sdm845.
 ## verify with v4l2-util
 https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 
-## verify with camss test-pattern-generator
+## camss test-pattern-generator
 The method is provided by https://patches.linaro.org/project/linux-media/patch/20230814141007.3721197-10-bryan.odonoghue@linaro.org/
 
 the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
