@@ -388,3 +388,38 @@ Device topology
 joyeuse:/ #
 
 #+END_EXAMPLE 
+** dump with test pattern generator
+#+BEGIN_EXAMPLE 
+
+/home/user #   media-ctl --reset
+bdev4 -c test_pattern=9
+ v4l2-ctl -d /dev/v4l-subdev5 -c test_pattern=9
+ v4l2-ctl -d /dev/v4l-subdev6 -c test_pattern=9
+ yavta -B capture-mplane --capture=3 -n 3 -f SRGGB10P -s 4608x2592 /dev/video0/home/user #   media-ctl -V '"msm_csid0":0[fmt:SRGGB10/4608x2592 field:none]'
+/home/user #  media-ctl -V '"msm_vfe0_rdi0":0[fmt:SRGGB10/4608x2592 field:none]'
+/home/user #  media-ctl -l '"msm_csid0":1->"msm_vfe0_rdi0":0[1]'
+/home/user #  v4l2-ctl -d /dev/v4l-subdev4 -c test_pattern=9
+/home/user #  v4l2-ctl -d /dev/v4l-subdev5 -c test_pattern=9
+/home/user #  v4l2-ctl -d /dev/v4l-subdev6 -c test_pattern=9
+/home/user #  yavta -B capture-mplane --capture=3 -n 3 -f SRGGB10P -s 4608x2592 /dev/video0
+Device /dev/video0 opened.
+Device `Qualcomm Camera Subsystem' on `platform:acb3000.camss' (driver 'qcom-camss') supports video, capture, with mplanes.
+Video format set: SRGGB10P (41415270) 4608x2592 field none, 1 planes:
+ * Stride 5760, buffer size 14929920
+Video format: SRGGB10P (41415270) 4608x2592 field none, 1 planes:
+ * Stride 5760, buffer size 14929920
+3 buffers requested.
+length: 1 offset: 3378359912 timestamp type/source: mono/EoF
+Buffer 0/0 mapped at address 0xffffa52d9000.
+length: 1 offset: 3378359912 timestamp type/source: mono/EoF
+Buffer 1/0 mapped at address 0xffffa449c000.
+length: 1 offset: 3378359912 timestamp type/source: mono/EoF
+Buffer 2/0 mapped at address 0xffffa365f000.
+0 (0) [-] none 0 14929920 B 1715.919901 1715.924456 3.717 fps ts mono/EoF
+1 (1) [-] none 1 14929920 B 1716.075947 1716.080522 6.408 fps ts mono/EoF
+2 (2) [-] none 2 14929920 B 1716.231111 1716.235515 6.445 fps ts mono/EoF
+Captured 3 frames in 0.584641 seconds (5.131354 fps, 0.000000 B/s).
+3 buffers released.
+/home/user #
+
+#+END_EXAMPLE 
