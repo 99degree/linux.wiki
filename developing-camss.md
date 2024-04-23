@@ -32,4 +32,18 @@ The method is provided by https://patches.linaro.org/project/linux-media/patch/2
 
 the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 
+## setup link
+>
+	media-ctl --reset
+	media-ctl -V '"msm_csid0":0[fmt:SRGGB10/2592x1940 field:none]'
+	media-ctl -V '"msm_vfe0_rdi0":0[fmt:SRGGB10/2592x1940 field:none]'
+	media-ctl -l '"msm_csid0":1->"msm_vfe0_rdi0":0[1]'
+	v4l2-ctl -d /dev/v4l-subdev4 -c test_pattern=0
+	v4l2-ctl -d /dev/v4l-subdev5 -c test_pattern=0
+	v4l2-ctl -d /dev/v4l-subdev6 -c test_pattern=0
+	media-ctl -V '"s5k5e9 13-002d":0[fmt:SRGGB10/2592x1940 field:none]'
+	media-ctl -V '"msm_csiphy2":0[fmt:SRGGB10P/2592x1940 field:none]'
+	media-ctl -l '"msm_csiphy2":1->"msm_csid0":0[1]'
+	yavta -B capture-mplane --capture=3 -n 3 -f SRGGB10P -s 2592x1940 /dev/video0 -F
+
 more to come
