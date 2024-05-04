@@ -1,4 +1,4 @@
-Welcome to the linux wiki!
+Welcome to the linux porting wiki!
 
 Below are some wiki for porting kernel to msm soc
 
