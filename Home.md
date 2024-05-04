@@ -10,3 +10,6 @@ all clock dump by debugcc
 
 development of camss
 > https://github.com/99degree/linux/wiki/developing-camss
+
+get rmtfs info
+https://github.com/99degree/linux/wiki/rmtfs-address-detail
