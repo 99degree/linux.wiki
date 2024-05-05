@@ -13,3 +13,6 @@ development of camss
 
 get rmtfs info
 > https://github.com/99degree/linux/wiki/rmtfs-address-detail
+
+kexec support
+> https://github.com/99degree/linux/wiki/kexec-speed-reboot
