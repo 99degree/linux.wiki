@@ -30,13 +30,13 @@ Lineageos miatoll ramdisk is a good choice at https://download.lineageos.org/dev
 Unpack it by kitchen tool or https://github.com/cfig/Android_boot_image_editor is working fine.
 
 Add 2 file into the ramdisk/system/bin and make sure they are "chmod 777"
-(1) https://github.com/99degree/linux/blob/default/shutdown
-(2) above compiled kexec binary
+1. https://github.com/99degree/linux/blob/default/shutdown
+1. above compiled kexec binary
 
 _OR_ by method below
 > adb push shutdown /system/bin/
 
-Additionally modify boot script ad add cmdline with crashkernel param, detail refer to https://github.com/99degree/linux/blob/default/boot_los
+Additionally modify boot script and add cmdline with crashkernel=Y@X param, detail refer to https://github.com/99degree/linux/blob/default/boot_los and search keyword crash
 
 To make sure reserved memory success, a new optional entry of reserved-memory device-tree node might be a good practice.
 
