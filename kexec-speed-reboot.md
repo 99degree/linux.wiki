@@ -1,4 +1,8 @@
 # kexec speed reboot
+
+Q: Why is there a need to support kexec? 
+A: Generally 2 reasons. One is to reduce the tearing of power/vol button on minor crash, and preserve ramoops content without hard reboot; in addition preserve crash info by doing kdump.
+
 to enable kexec, kernel should support below:
 * CONFIG_KEXEC_CORE=y
 * CONFIG_KEXEC=y
