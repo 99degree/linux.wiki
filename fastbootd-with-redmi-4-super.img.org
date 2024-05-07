@@ -1,3 +1,4 @@
+#+BEGIN_EXAMPLE
 (bootloader) cpu-abi:arm64-v8a
 (bootloader) super-partition-name:super
 (bootloader) is-logical:mmcblk2:no
@@ -56,12 +57,13 @@
 (bootloader) has-slot:system:no
 (bootloader) has-slot:vendor:no
 (bootloader) has-slot:product:no
+#+BEGIN_EXAMPLE
 (bootloader) has-slot:system_ext:no
 (bootloader) security-patch-level:2024-01-05
 (bootloader) vendor-fingerprint:Redmi/joyeuse_global/joyeuse:12/RKQ1.211019.001/V14.0.3.0.SJZMIXM:user/release-keys
 (bootloader) hw-revision:0
 (bootloader) current-slot:
-(bootloader) serialno:xxxxx
+(bootloader) serialno:xxxx
 (bootloader) product:joyeuse
 (bootloader) version-os:13
 (bootloader) first-api-level:29
@@ -74,3 +76,4 @@
 (bootloader) system-fingerprint:Redmi/joyeuse_global/joyeuse:12/RKQ1.211019.001/V14.0.3.0.SJZMIXM:user/release-keys
 (bootloader) version-bootloader:unknown
 (bootloader) unlocked:yes
+#+END_EXAMPLE
