@@ -19,3 +19,6 @@ kexec support
 
 Making use of external SD card for dual boot trial
 > https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
+
+ext4 fs cant modify workaround
+https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
