@@ -1,8 +1,10 @@
 To cope with original los20 boot.img(with its dedicated init and genuine fstab.qcom and avb), below are a working set of partition needed. Some of which are not needed but no further test to remove them.
 
 To easily get a working super.img, one can extract from ufs by adb pull. Another requirement is vbmeta. 
-https://github.com/99degree/linux/blob/default/super.img
-https://github.com/99degree/linux/blob/default/vbmeta.img
+#+BEGIN_QUOTE
+[[https://github.com/99degree/linux/blob/default/super.img][super.img]]
+[[https://github.com/99degree/linux/blob/default/vbmeta.img][vbmeta.img]]
+#+END_QUOTE
 
 Download an empty vbmeta.img and do fastboot flash by 
 
