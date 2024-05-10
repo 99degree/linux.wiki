@@ -23,3 +23,16 @@ This behavior can let developer to override bootloader postpended option by prep
 This is a mechanism to set androidboot.boot_device to mmc/sdcard instead of default ufs boot by bootloader. Thus archive Android sdcard boot on phone device.
 
 One puzzle is cmdline vs boot cmdline priority. This is greatly depending init to grab from bootconfig or cmdline with priority and is not documented elsewhere. android (LOS) source code might change this behavior so not very conclusive. If there are important value to override, put in head of cmdline is a better choice.
+
+### Android init and bootdevice mechanism
+Generally android boot init will create /dev/block/ and then loop through udev and making all block dev node. then /dev/block/bootdevice is created. Also /dev/block/by-name is also created.
+
+In this situation, /dev/block/platform/ will have all available block device within. the symlink of /dev/block/bootdevice is depending of androidboot.bootdevice/androidboot.boot_device like below:
+
+Android 9 | newer
+> /dev/block/platform/$(androidboot.boot_device)
+
+Older Android treat it as
+> /dev/block/platform/soc/$(androidboot.bootdevice)
+
+And the devicetree influrence is "soc" node and newer "soc@0" node.
