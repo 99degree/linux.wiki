@@ -17,6 +17,9 @@ get rmtfs info
 kexec support
 > https://github.com/99degree/linux/wiki/kexec-speed-reboot
 
+special ramdisk arrangement
+> https://github.com/99degree/linux/wiki/special-ramdisk-img-arrangement
+
 Making use of external SD card for dual boot trial
 > https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
 
