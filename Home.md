@@ -23,5 +23,8 @@ special ramdisk arrangement
 Making use of external SD card for dual boot trial
 > https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
 
+Android boot device and usb concerns
+> https://github.com/99degree/linux/wiki/Android-boot-device-and-usb-gadget/_edit
+
 ext4 fs cant modify workaround
 > https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
