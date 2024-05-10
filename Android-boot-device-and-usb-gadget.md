@@ -16,7 +16,7 @@ Android reference to kernel cmdline and(or) bootconfig to gather boot info. Here
 > * androidboot.usbcontroller=a600000.usb
 
 ### multiple boot option override
-For example, if situration like, there are cmdline option from androidboot img and append some more by bootloader, generally bootloader will post-pending to then end of cmdline.
+For example, if situration like, there are cmdline option from androidboot img and append some more by bootloader, generally bootloader will post-pending to the tail end of cmdline.
 
 This behavior can let developer to override bootloader postpended option by prepending them at first of cmdline of the androidboot img. subsequently android boot init will get those androidboot.* as property ro.boot.*; since this is set once and no change afterward, so bootloader postpending value can get overrided by premending value.
 
