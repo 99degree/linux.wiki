@@ -28,3 +28,6 @@ Android boot device and usb concerns
 
 ext4 fs cant modify workaround
 > https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
+
+QCOM adsp sound enablement
+> https://github.com/99degree/linux/wiki/QCOM-adsp-sound-enablement
