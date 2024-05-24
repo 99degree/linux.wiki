@@ -10,7 +10,7 @@ Below are some needed items to make it work
 pd-mapper is a software that is critical. Either as in software or kernel module. 
 https://github.com/linux-msm/pd-mapper
 
-Recently implemented as kernel module. soon available upstream. 
+Recently is implemented as kernel module by Linaro. Soon available upstream. 
 https://patchwork.kernel.org/project/linux-arm-msm/list/?series=852589
 
 adsp.mbn file is special for its digital signiture by vendor (Xiaomi). It can't mix-use. Usually vendor come with adsp.mdt and adsp.bXX files. Best practice is to use pil-squasher to combine it as adsp.mbn and here is the tool.
