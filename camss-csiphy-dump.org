@@ -1,3 +1,4 @@
+#+BEGIN_EXAMPLE
 [  213.130399] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 675: Opcode received: 260
 [  213.143528] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 675: Opcode received: 262
 [  213.143530] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 911: reset csiphy_info
@@ -89,3 +90,4 @@
 [  328.730384] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 675: Opcode received: 260
 [  328.743662] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 675: Opcode received: 262
 [  328.743666] CAM_DBG: CAM-CSIPHY: cam_csiphy_core_cfg: 911: reset csiphy_info
+#+END_EXAMPLE
