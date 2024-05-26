@@ -47,3 +47,15 @@ Currently there is no output, so below is not valid case.
 	HW_VERSION 0x00000000
 	acb3000.camss_msm_vfe2 unpowered
 	joyeuse:/debug/qcom_camss #
+
+According to /proc/interrutps vfe0 and csid had triggered once and csiphy2 do not.
+	170:          0          0          0          0          0          0          0          0     GICv3 509 Edge      acb3000.camss_msm_csiphy0
+	171:          0          0          0          0          0          0          0          0     GICv3 510 Edge      acb3000.camss_msm_csiphy1
+	172:          0          0          0          0          0          0          0          0     GICv3 511 Edge      acb3000.camss_msm_csiphy2
+	173:          0          0          0          0          0          0          0          0     GICv3 480 Edge      acb3000.camss_msm_csiphy3
+	174:          1          0          0          0          0          0          0          0     GICv3 497 Edge      acb3000.camss_msm_vfe0
+	175:          0          0          0          0          0          0          0          0     GICv3 499 Edge      acb3000.camss_msm_vfe1
+	176:          0          0          0          0          0          0          0          0     GICv3 504 Edge      acb3000.camss_msm_vfe2
+	177:          1          0          0          0          0          0          0          0     GICv3 496 Edge      acb3000.camss_msm_csid0
+	178:          0          0          0          0          0          0          0          0     GICv3 498 Edge      acb3000.camss_msm_csid1
+	179:          0          0          0          0          0          0          0          0     GICv3 505 Edge      acb3000.camss_msm_csid2
