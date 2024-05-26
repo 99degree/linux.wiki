@@ -49,6 +49,7 @@ Currently there is no output, so below is not valid case.
 	joyeuse:/debug/qcom_camss #
 
 According to /proc/interrutps vfe0 and csid had triggered once and csiphy2 do not.
+
 	170:          0          0          0          0          0          0          0          0     GICv3 509 Edge      acb3000.camss_msm_csiphy0
 	171:          0          0          0          0          0          0          0          0     GICv3 510 Edge      acb3000.camss_msm_csiphy1
 	172:          0          0          0          0          0          0          0          0     GICv3 511 Edge      acb3000.camss_msm_csiphy2
