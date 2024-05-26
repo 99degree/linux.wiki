@@ -1,4 +1,5 @@
 Currently there is no output, so below is not valid case.
+
 	joyeuse:/debug/qcom_camss # cat *
 	CSID_TOP_IRQ_STATUS 0x00000000
 	CSID_CSI2_RX_IRQ_STATUS 0x00018000
