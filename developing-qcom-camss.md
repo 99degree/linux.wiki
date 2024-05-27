@@ -9,11 +9,52 @@ Below is a workaround to have v4l-utils **1.24** arm64 static build as below:
 Together with a los20 recovery image, put media-ctl v4l2-ctl into ramdisk is possible.
 
 ## develop patch for camss
-Generally speaking camss depends on isp version, aka, msm8x19 is of early generation, 89x4, 660, 8998 845 are generation 17x, and 8250 is generation 47x. So for example sm7125 soc is similar to sdm845 and easily port from it. Refer to vendor devicetree for exact vfe/csid/csiphy version.
+Generally speaking camss depends on isp version, aka, msm8x19 is of early generation, 89x4, 660, 8998 845 are generation 17x, and 8250 is generation 47x. So for example sm7125 soc is similar to sdm845 and easily port from it. Refer to vendor devicetree for exact vfe/csid/csiphy version. By grab of vendor devicetree, it is clear that sm7125 and sm7150 shared virtually same camss IP block except the csiphy version differ
+
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_csiphy sdmmagpie-camera.dtsi
+			cam_csiphy0: qcom,csiphy@ace0000 {
+			cam_csiphy1: qcom,csiphy@ace2000{
+			cam_csiphy2: qcom,csiphy@ace4000 {
+			cam_csiphy3: qcom,csiphy@ace6000 {
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_csid sdmmagpie-camera.dtsi
+			cam_csid0: qcom,csid0@acb3000 {
+			cam_csid1: qcom,csid1@acba000 {
+			cam_csid_lite0: qcom,csid-lite0@acc8000 {
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_vfe sdmmagpie-camera.dtsi
+			cam_vfe0: qcom,vfe0@acaf000 {
+			cam_vfe1: qcom,vfe1@acb6000 {
+			cam_vfe_lite0: qcom,vfe-lite0@acc4000 {
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_vfe atoll-camera.dtsi
+			cam_vfe0: qcom,vfe0@acaf000 {
+			cam_vfe1: qcom,vfe1@acb6000 {
+			cam_vfe_lite: qcom,vfe-lite@acc4000 {
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_csid atoll-camera.dtsi
+			cam_csid0: qcom,csid0@acb3000 {
+			cam_csid1: qcom,csid1@acba000 {
+			cam_csid_lite: qcom,csid-lite@acc8000 {
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep cam_csip atoll-camera.dtsi
+			cam_csiphy0: qcom,csiphy@ac65000 {
+			cam_csiphy1: qcom,csiphy@ac66000{
+			cam_csiphy2: qcom,csiphy@ac67000 {
+			cam_csiphy3: qcom,csiphy@ac68000 {
 
 ## csiphy version
-sm7125 is v1.2.2, the init reg can get from  location:
+sm7125 is v1.2.2, the init reg can get from location:
 > drivers/media/platform/msm/camera/cam_sensor_module/cam_csiphy/include/cam_csiphy_1_2_2_hwreg.h
+
+Difference between sm7150 and sm7125:
+
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep "qcom,csiphy-v1" atoll-camera*
+	atoll-camera.dtsi:              compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+	atoll-camera.dtsi:              compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+	atoll-camera.dtsi:              compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+	atoll-camera.dtsi:              compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom# grep "qcom,csiphy-v1" sdmmagpie-camera*
+	sdmmagpie-camera.dtsi:          compatible = "qcom,csiphy-v1.2", "qcom,csiphy";
+	sdmmagpie-camera.dtsi:          compatible = "qcom,csiphy-v1.2", "qcom,csiphy";
+	sdmmagpie-camera.dtsi:          compatible = "qcom,csiphy-v1.2", "qcom,csiphy";
+	sdmmagpie-camera.dtsi:          compatible = "qcom,csiphy-v1.2", "qcom,csiphy";
+	root@DESKTOP-JU1IHIS:~/source/android_kernel_xiaomi_sm6250/qcom#
 
 ## csid version
 sm7125 share same IP block with sdm845 so it is purely a vfe-170, namely csid-170; where csid is not lived inside vfe and have its own iomem(reg_addr), not need to share with vfe iomem. sm8250 csid iomem is lived inside vfe iomem. so camss-csid.c have special handling for csid reg_addr. Some vfe-16x vfe-17x also share this design behavior.
@@ -33,6 +74,8 @@ The method is provided by https://patches.linaro.org/project/linux-media/patch/2
 the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump#dump-with-test-pattern-generator
 
 ## setup media link
+To run the capture, here is an example to capture 3 frame from cmos. media-ctl and v4l2-ctl belongs to v4l-util and yavta source is available at
+https://github.com/99degree/yavta/
 >
 	media-ctl --reset
 	media-ctl -V '"msm_csid0":0[fmt:SRGGB10/2592x1940 field:none]'
