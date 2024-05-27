@@ -9,7 +9,7 @@ all clock dump by debugcc
 > https://github.com/99degree/linux/wiki/dump-clk-value-by-debugcc
 
 development of camss
-> https://github.com/99degree/linux/wiki/developing-camss
+> https://github.com/99degree/linux/wiki/developing-qcom-camss
 
 get rmtfs info
 > https://github.com/99degree/linux/wiki/rmtfs-address-detail
