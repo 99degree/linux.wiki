@@ -61,7 +61,7 @@ sm7125 share same IP block with sdm845 so it is purely a vfe-170, namely csid-17
 
 ## clk of camss
 refer to https://github.com/99degree/linux/wiki/dump-clk-value-by-debugcc to get running clk rates.
-refer to  drivers/clk/qcom/camcc-atoll.c to get all needed clk speeds
+refer to  drivers/clk/qcom/camcc-atoll.c to get all needed clk rates. Generally speaking, camcc_xxx_src clks are not needed and camcc driver should taking care of them by SET_PARENT_RATE flag. but for new soc bringup, the clk parent relationship might not setup correctly so best to check with camcc clk driver too.
 
 Put all needed clk rates into camss.c struct copied from sdm845.
 
