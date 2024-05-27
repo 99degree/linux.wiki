@@ -16,7 +16,7 @@ sm7125 is v1.2.2, the init reg can get from  location:
 > drivers/media/platform/msm/camera/cam_sensor_module/cam_csiphy/include/cam_csiphy_1_2_2_hwreg.h
 
 ## csid version
-sm7125 share same IP block with sdm845 so it is purely a vfe-170, where csid is not lived inside vfe and have its own iomem, not need to share with vfe iomem. sm8250 csid iomem is lived inside vfe iomem. so camss-csid.c have special handling for csid reg addr. Some vfe-16x vfe-17x also share this design behavior.
+sm7125 share same IP block with sdm845 so it is purely a vfe-170, namely csid-170; where csid is not lived inside vfe and have its own iomem(reg_addr), not need to share with vfe iomem. sm8250 csid iomem is lived inside vfe iomem. so camss-csid.c have special handling for csid reg_addr. Some vfe-16x vfe-17x also share this design behavior.
 
 ## clk of camss
 refer to https://github.com/99degree/linux/wiki/dump-clk-value-by-debugcc to get running clk rates.
