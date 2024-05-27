@@ -3,7 +3,7 @@ Generally speaking this porting is very limited and soc/board dependent.
 A very detail how-to is written by Yassine Oudjana, https://emainline.gitlab.io/2022/08/24/camera.html
 
 The devlopment flow is as below:
-1. get camss sybsys on and dump test pattern from csid
+1. get camss sybsys on and dump test pattern from csid. Usually a similar soc is available inside camss.c so copy and paste then modify is a key.
 1. Get camcc and CCI up and running, for cmos sensor communication
 1. Enable debug info in vendor kernel, best is to switch on debug options like 
     1. /dev/mem 
