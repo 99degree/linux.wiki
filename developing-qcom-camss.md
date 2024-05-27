@@ -61,4 +61,15 @@ debug_mdl from /sys/modules/cam_debug_util/parameters/debug_mdl
 csiphy_dump from /sys/module/cam_csiphy_core/parameters/csiphy_dump
 > To dump registers of device open, do "echo 1 > csiphy_dump"
 
+## Get more info from LOS kernel
+After enabling above kernel param, more dbg log archived. Below is some of useful extracts.
+
+    [ 2497.937484] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 826 CAM_ACQUIRE_DEV Success, sensor_id:0x559b,sensor_slave_addr:0x5a
+    ...
+    [ 2497.969731] CAM_DBG: CAM-ISP: cam_ife_csid_cid_reserve: 612: CSID:1 res_sel:0x4003 Lane type:0 lane_num:2 dt:43 vc:0
+    ...
+    [ 2497.978255] CAM_INFO: CAM-CPAS: cam_cpas_hw_start: 1021 AXI client=[2][csiphy][2] comp[1024], comp_ab[1024], uncomp[1024]
+
+Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane[0 1]
+ 
 more to come
