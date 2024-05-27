@@ -81,5 +81,8 @@ Here is the procedure.
     [ 2497.978255] CAM_INFO: CAM-CPAS: cam_cpas_hw_start: 1021 AXI client=[2][csiphy][2] comp[1024], comp_ab[1024], uncomp[1024]
 
 Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane[0 1], lane_type[D-phy]
- 
+
+A rough writing of cmos driver development is at below for reference.
+https://github.com/99degree/linux/wiki/Porting-cmos-sensor-to-mainline-next 
+
 more to come
