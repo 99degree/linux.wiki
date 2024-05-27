@@ -1,9 +1,9 @@
 ## prepare v4l-utils
 
-Since v4l-utils 1.26 and above switched to meson build and cross-compile static build depends on 
-aarch64-linux-gnu-pkg-config and is not found in Ubuntu 22.04 but 20.04 only so there is no idea how to achieve this. 
+Since v4l-utils **1.26** and above switched to meson build and cross-compile static build depends on 
+aarch64-linux-gnu-pkg-config and is not found in Ubuntu 22.04 but 20.04 only, so there is no idea how to achieve this latest release on arm64 platform. To make it simple, older version is used. 
 
-Below is a workaround to have v4l-utils 1.24 arm64 static build as below:
+Below is a workaround to have v4l-utils **1.24** arm64 static build as below:
 >LDFLAGS="--static -static" ./configure --disable-shared --enable-static
 
 Together with a los20 recovery image, put media-ctl v4l2-ctl into ramdisk is possible.
