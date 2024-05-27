@@ -61,6 +61,7 @@ debug_mdl from /sys/modules/cam_debug_util/parameters/debug_mdl
 csiphy_dump from /sys/module/cam_csiphy_core/parameters/csiphy_dump
 > To dump registers of device open, do "echo 1 > csiphy_dump"
 
+In this case "echo 0x800C > debug_mdl" is a good choice, that enable [CAM_ISP|CAM_CAPS|CAM_CSIPHY]
 ## Get more info from LOS kernel
 After enabling above kernel param, more dbg log archived. Below is some of useful extracts.
 
@@ -71,7 +72,7 @@ Here is the procedure.
 * Switch to the one desired. 
 * Press power button to lock the phone. 
 * adb shell dmesg -C && adb shell dmesg -w | tee log.07.camera.txt|grep CAM_
-
+>
     [ 2497.937484] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 826 CAM_ACQUIRE_DEV Success, sensor_id:0x559b,sensor_slave_addr:0x5a
     ...
     [ 2497.969731] CAM_DBG: CAM-ISP: cam_ife_csid_cid_reserve: 612: CSID:1 res_sel:0x4003 Lane type:0 lane_num:2 dt:43 vc:0
