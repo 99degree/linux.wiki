@@ -11,6 +11,9 @@ all clock dump by debugcc
 development of camss
 > https://github.com/99degree/linux/wiki/developing-qcom-camss
 
+Development of cmos driver
+> https://github.com/99degree/linux/wiki/Porting-cmos-sensor-to-mainline-next
+
 get rmtfs info
 > https://github.com/99degree/linux/wiki/rmtfs-address-detail
 
