@@ -72,6 +72,7 @@ Here is the procedure.
 * Switch to the one desired. 
 * Press power button to lock the phone. 
 * adb shell dmesg -C && adb shell dmesg -w | tee log.07.camera.txt|grep CAM_
+* Unlock phone screen and back to camera app, camera capture on
 >
     [ 2497.937484] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 826 CAM_ACQUIRE_DEV Success, sensor_id:0x559b,sensor_slave_addr:0x5a
     ...
