@@ -8,7 +8,7 @@ The devlopment flow is as below:
 1. Enable debug info in vendor kernel, best is to switch on debug options like 
     1. /dev/mem for debugcc direct camcc access and dump clk rate/enablement
     1. debugfs for debug_mdl boot param debug change on the fly
-    1. Add pr_info in cam_sensor_module/cam_cci, dump all req that written to CCI, for cmos init reg val
+    1. Add pr_info in cam_sensor_module/cam_cci, dump all req that written to CCI, for cmos init reg val. Note[a]
 1. Find relevant cmos driver on other soc especially good source from MTK SOCs.
     1. Find/Search from github.com repo for example, search model name s5k5e9/ov16a1q/ov16a1x/gc8034 or its cmos_id like 559b
 1. Determine topoligy of component connection about cmos_sensor and csiphy (c-phy newer, d-phy only atm for camss)
@@ -25,3 +25,8 @@ https://github.com/99degree/linux/wiki/developing-qcom-camss#get-more-info-from-
 
 and the debug procedure is at:
 https://github.com/99degree/linux/wiki/developing-qcom-camss#debugging-with-vendor-kernel
+
+## Custom kernel bootloop
+[a] There is a difficulty due to custom local build kernel vs LOS compiled kernel/OS with fs AVB, it fastboot with local kernel, Android eventually reboot. To get around this, need to build the kernel with nothing changed, replace it to the content of LOS boot.img kernel, repack it and most importantly AVB sign it. It is easier to do with https://github.com/cfig/Android_boot_image_editor, ./gradlew unpack and replace kernel, fastboot boot test, flash to boot partition, factory reset data partition. Test normal boot. 
+
+Then apply the pr_info debug log into kernel source and recompile as new one. Regenerate test image as above and do test with "fastboot boot". That should be fine.
