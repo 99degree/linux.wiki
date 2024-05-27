@@ -30,7 +30,7 @@ https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 ## camss test-pattern-generator
 The method is provided by https://patches.linaro.org/project/linux-media/patch/20230814141007.3721197-10-bryan.odonoghue@linaro.org/
 
-the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
+the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump#dump-with-test-pattern-generator
 
 ## setup media link
 >
