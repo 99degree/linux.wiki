@@ -64,12 +64,20 @@ csiphy_dump from /sys/module/cam_csiphy_core/parameters/csiphy_dump
 ## Get more info from LOS kernel
 After enabling above kernel param, more dbg log archived. Below is some of useful extracts.
 
+Here is the procedure. 
+* At Android LOS20 launcher, 
+* open camera app, 
+* Found that shows [0.7|0.9|1] focal as denoted back camera and front camera. 
+* Switch to the one desired. 
+* Press power button to lock the phone. 
+* adb shell dmesg -C && adb shell dmesg -w | tee log.07.camera.txt|grep CAM_
+
     [ 2497.937484] CAM_INFO: CAM-SENSOR: cam_sensor_driver_cmd: 826 CAM_ACQUIRE_DEV Success, sensor_id:0x559b,sensor_slave_addr:0x5a
     ...
     [ 2497.969731] CAM_DBG: CAM-ISP: cam_ife_csid_cid_reserve: 612: CSID:1 res_sel:0x4003 Lane type:0 lane_num:2 dt:43 vc:0
     ...
     [ 2497.978255] CAM_INFO: CAM-CPAS: cam_cpas_hw_start: 1021 AXI client=[2][csiphy][2] comp[1024], comp_ab[1024], uncomp[1024]
 
-Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane[0 1]
+Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane[0 1], lane_type[D-phy]
  
 more to come
