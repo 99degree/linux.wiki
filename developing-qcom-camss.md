@@ -9,11 +9,14 @@ Below is a workaround to have v4l-utils 1.24 arm64 static build as below:
 Together with a los20 recovery image, put media-ctl v4l2-ctl into ramdisk is possible.
 
 ## develop patch for camss for specific soc platform
-generally speaking camss depends on isp version, aka, 8x19 is of early generation, 89x4, 660, 8998 845 are generation 17x and 8250 is generation 47x. So for example sm7125 is similar to sdm845 and easily port from it.
+generally speaking camss depends on isp version, aka, 8x19 is of early generation, 89x4, 660, 8998 845 are generation 17x and 8250 is generation 47x. So for example sm7125 is similar to sdm845 and easily port from it. Refer to vendor devicetree for exact vfe/csid/csiphy version.
 
 ## csiphy version
 sm7125 is v1.2.2, the init reg can get from  location:
 > drivers/media/platform/msm/camera/cam_sensor_module/cam_csiphy/include/cam_csiphy_1_2_2_hwreg.h
+
+## csid version
+sm7125 share same IP block with sdm845 so it is purely a vfe-170, where csid is not lived inside vfe and have its own iomem, not need to share with vfe iomem. sm8250 csid iomem is lived inside vfe iomem. so camss-csid.c have special handling for csid reg addr. Some vfe-16x vfe-17x also share this design behavior.
 
 ## check v4l dumps
 
