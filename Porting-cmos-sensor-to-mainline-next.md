@@ -21,4 +21,7 @@ It is hightly believe that cmos init reg write also depend on d-phy lane number.
 On some platform using libcamera, there are some important v4l control to present. Implement a dummy control to pass the libcamera check is a good choice too.
 
 The debug information of sensor config is at below, it is a s5k5e9 cmos connected to sm7125 soc, aka miatoll phone.
+https://github.com/99degree/linux/wiki/developing-qcom-camss#get-more-info-from-los-kernel
+
+and the debug procedure is at:
  https://github.com/99degree/linux/wiki/developing-qcom-camss#debugging-with-vendor-kernel
