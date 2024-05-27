@@ -18,9 +18,6 @@ sm7125 is v1.2.2, the init reg can get from  location:
 ## csid version
 sm7125 share same IP block with sdm845 so it is purely a vfe-170, where csid is not lived inside vfe and have its own iomem, not need to share with vfe iomem. sm8250 csid iomem is lived inside vfe iomem. so camss-csid.c have special handling for csid reg addr. Some vfe-16x vfe-17x also share this design behavior.
 
-## check v4l dumps
-
-
 ## clk of camss
 refer to https://github.com/99degree/linux/wiki/dump-clk-value-by-debugcc to get running clk rates.
 refer to  drivers/clk/qcom/camcc-atoll.c to get all needed clk speeds
@@ -35,7 +32,7 @@ The method is provided by https://patches.linaro.org/project/linux-media/patch/2
 
 the result is put here https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 
-## setup link
+## setup media link
 >
 	media-ctl --reset
 	media-ctl -V '"msm_csid0":0[fmt:SRGGB10/2592x1940 field:none]'
