@@ -11,7 +11,7 @@ The devlopment flow is as below:
     1. Add pr_info in cam_sensor_module/cam_cci, dump all req that written to CCI, for cmos init reg val
 1. Find relevant cmos driver on other soc especially good source from MTK SOCs.
     1. Find/Search from github.com repo for example, search model name s5k5e9/ov16a1q/ov16a1x/gc8034 or its cmos_id like 559b
-1. Determine topoligy of component connection about cmos_sensor and csiphy
+1. Determine topoligy of component connection about cmos_sensor and csiphy (c-phy newer, d-phy only atm for camss)
     1. Lane number, and lane assigment (some case might use abnormal lane assigment instead of incremental e.g. [0 1] and [0 1 2], [0, 1 2 3])
 1. Lane clk determination, according to various source, it is 240000000 as usual both in MTK and qcom soc, and 36000000 is also found a case.
 1. Usual case there are cmos product family, so found a similar driver from mainline/mail-list is a good start. Quite funny example, s5k5e9 cmos have very similar reg pattern (almost identical) with imx214. So lets use it as code base. 
