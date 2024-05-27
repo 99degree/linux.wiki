@@ -66,6 +66,12 @@ refer to  drivers/clk/qcom/camcc-atoll.c to get all needed clk speeds
 Put all needed clk rates into camss.c struct copied from sdm845.
 
 ## verify with v4l2-util
+V4L topology is dump through
+
+https://github.com/99degree/linux/wiki/Media-dump-of-v4l-device
+
+and
+  
 https://github.com/99degree/linux/wiki/v4l2%E2%80%90util-dump
 
 ## camss test-pattern-generator
@@ -127,5 +133,8 @@ Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy
 
 A rough writing of cmos driver development is at below for reference.
 https://github.com/99degree/linux/wiki/Porting-cmos-sensor-to-mainline-next 
+
+A debug driver code is port from 0xBOD source tree that show csiphy, csid and vfe reg/irq status
+https://github.com/99degree/linux/commits/working-20240527/
 
 more to come
