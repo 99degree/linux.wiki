@@ -54,7 +54,7 @@ Generally soc vendor kernel is keep changing for each release. in kernel 4.14 ba
 
 With is writing, is concentrated on v4.14 case. There are many debug way, cases like compile custom kernel and bring
 up with solo camera, disable all other by devicetree, etc. Something happened to do "#define pr_debug pr_info" in codes.
-One easy way to get some available dbg msg is as below.
+One easy way to get some available dbg msg is as below. But still not enough to do development. At least cmos init value is not available.
 
 ### kernel boot parameter of vendor camss module.
 debug_mdl from /sys/modules/cam_debug_util/parameters/debug_mdl
