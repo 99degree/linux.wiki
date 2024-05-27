@@ -24,4 +24,4 @@ The debug information of sensor config is at below, it is a s5k5e9 cmos connecte
 https://github.com/99degree/linux/wiki/developing-qcom-camss#get-more-info-from-los-kernel
 
 and the debug procedure is at:
- https://github.com/99degree/linux/wiki/developing-qcom-camss#debugging-with-vendor-kernel
+https://github.com/99degree/linux/wiki/developing-qcom-camss#debugging-with-vendor-kernel
