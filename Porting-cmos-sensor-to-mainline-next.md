@@ -6,9 +6,9 @@ The devlopment flow is as below:
 1. get camss sybsys on and dump test pattern from csid. Usually a similar soc is available inside camss.c so copy and paste then modify is a key.
 1. Get camcc and CCI up and running, for cmos sensor communication. And this is independent to camss so either doing this or camss first is free to choose.
 1. Enable debug info in vendor kernel, best is to switch on debug options like 
-    1. /dev/mem 
-    1. debugfs
-    1. Add pr_info in cam_sensor_module/cam_cci, dump all req that written to CCI
+    1. /dev/mem for debugcc direct camcc access and dump clk rate/enablement
+    1. debugfs for debug_mdl boot param debug change on the fly
+    1. Add pr_info in cam_sensor_module/cam_cci, dump all req that written to CCI, for cmos init reg val
 1. Find relevant cmos driver on other soc especially good source from MTK SOCs.
     1. Find/Search from github.com repo for example, search s5k5e9/ov16a1q/ov16a1x/gc8034
 1. Determine topoligy of component connection about cmos_sensor and csiphy
