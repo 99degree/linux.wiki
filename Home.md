@@ -29,6 +29,9 @@ Making use of external SD card for dual boot trial
 Android boot device and usb concerns
 > https://github.com/99degree/linux/wiki/Android-boot-device-and-usb-gadget/
 
+Dual boot ufs LOS and sdcard pmos/android
+> https://github.com/99degree/linux/wiki/Dual-boot-sdcard%E2%80%90pmos-or-sdcard%E2%80%90aosp-and-ufs%E2%80%90LOS20
+
 ext4-fs-cant-modify issue about ext4-fs-dedup, with its workaround
 > https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
 
