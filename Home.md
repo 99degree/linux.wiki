@@ -20,7 +20,7 @@ get rmtfs info to write devicetree
 kexec support
 > https://github.com/99degree/linux/wiki/kexec-speed-reboot
 
-special ramdisk arrangement
+special ramdisk arrangement to cope with miatoll fastboot boot
 > https://github.com/99degree/linux/wiki/special-ramdisk-img-arrangement
 
 Making use of external SD card for dual boot trial
