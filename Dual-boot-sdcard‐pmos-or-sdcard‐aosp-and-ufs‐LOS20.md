@@ -1,3 +1,26 @@
+To enable dual boot, here is a pre-requisite. Since that bootloader will append the matched dtb-overlay(dtbo) file found from dtbo partition to the main-and-matched dtb. This is applied to boot partition and fastboot boot cmd. Recovery is another story out of scope of this wiki.
+
+Workaround is to erase dtbo partition and modify los20 boot.img and exchange with a cust build full-fledge dtb(joyeuse.dtb) for particular base dtb(atoll-idp-ab.dtb) as result.  
+
+# Prepare joyeuse boot.img
+Below is suggested procedure for custom boot.img to elimiate the dependency to dtbo partition. Since "fastboot boot" also apply above bootloader mechanism so is a blocker for dual boot sdcard OS and/or custom recovery image
+1. clone the kernel from https://github.com/LineageOS/android_kernel_xiaomi_sm6250 _OR_ https://github.com/99degree/android_kernel_xiaomi_sm6250/commits/lineage-20/
+1. install aarch64-linux-gnu-gcc etc tools that need to compile kernel.
+1. Modify with https://github.com/99degree/android_kernel_xiaomi_sm6250/commit/d50f3c6cacac00dbafe7363b00854f0ff8981482 or use my repo directly.
+1. build with "CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 make dtbs"
+1. get the compiled joyeuse-atoll-ab-idp.dtb and replace the dtb of LOS20 boot.img
+1. can use same trick for all other miatoll variant.
+1. flash cust boot.img to ufs boot partition
+1. fastboot erase dtbo
+
+Done.
+
+# Prepare sdcard with Linux
+No attempt. Might be fill up later. Not recommended this way.
+
+General idea is to partition the sdcard with below fastboot listed partition. and write to sdcard. Please note that fastbootd writing dynamic partition to super partition is needed and is next todo for sdcard partitioning. And fastbootd is the best method to manipulate super partition. 
+
+# Prepare sdcard with cust los recovery
 Here is how to prepare sdcard for PMOS and make it boot and results some-what dual boot capable.
 Note that not only PMOS can use this technique, Android boot on sdcard also use this technique. Assumed all output ramdisk.img are cpio+gzip format if not, repack into cpio+gz format.
 
