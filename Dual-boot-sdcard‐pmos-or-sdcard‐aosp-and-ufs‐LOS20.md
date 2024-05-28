@@ -7,11 +7,11 @@ Below is suggested procedure for custom boot.img to elimiate the dependency to d
 1. clone the kernel from https://github.com/LineageOS/android_kernel_xiaomi_sm6250 _OR_ https://github.com/99degree/android_kernel_xiaomi_sm6250/commits/lineage-20/
 1. install aarch64-linux-gnu-gcc etc tools that need to compile kernel.
 1. Modify with https://github.com/99degree/android_kernel_xiaomi_sm6250/commit/d50f3c6cacac00dbafe7363b00854f0ff8981482 or use my repo directly.
-1. build with "CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 make dtbs"
-1. get the compiled joyeuse-atoll-ab-idp.dtb and replace the dtb of LOS20 boot.img
+1. Build with "CROSS_COMPILE=aarch64-linux-gnu- ARCH=arm64 make dtbs"
+1. Get the compiled joyeuse-atoll-ab-idp.dtb and replace the dtb of LOS20 boot.img as cust_boot.img
 1. can use same trick for all other miatoll variant.
-1. flash cust boot.img to ufs boot partition
-1. fastboot erase dtbo
+1. Flash to ufs boot partition, "fastboot flash boot cust_boot.img"
+1. Erase dtbo, "fastboot erase dtbo"
 
 Done.
 
