@@ -32,7 +32,7 @@ Here are 2 important boot cmdline for pmos to find its root, either put it in cm
      pmos_boot=/dev/block/mmcblk2p1
      pmos_root=/dev/block/mmcblk2p2
 
-Here are suggested files:
+Here are suggested files for fw_ramdisk.img:
 
 	./lib
 	./lib/firmware
@@ -53,3 +53,7 @@ Here are suggested files:
 	./lib/firmware/qcom/a630_gmu.bin
 	./lib/firmware/novatek_ts_tianma_fw.bin
 
+Here is how to pack ramdisk file, assumed ramdisk file are cpio with gzip format for best compatibility.
+>
+    cd fw_ramdisk/
+    find ./ | cpio -o -Hnewc |gzip -9 > /tmp/fw_ramdisk.img
