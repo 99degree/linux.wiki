@@ -14,7 +14,7 @@ development of camss
 Development of cmos driver
 > https://github.com/99degree/linux/wiki/Porting-cmos-sensor-to-mainline-next
 
-get rmtfs info
+get rmtfs info to write devicetree
 > https://github.com/99degree/linux/wiki/rmtfs-address-detail
 
 kexec support
