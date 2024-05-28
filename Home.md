@@ -23,7 +23,7 @@ kexec support
 special ramdisk arrangement to cope with miatoll fastboot boot
 > https://github.com/99degree/linux/wiki/special-ramdisk-img-arrangement
 
-Prepare dual boot sdcard
+Prepare dual boot sdcard for pmos/aosp
 > https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
 
 Android boot device and usb concerns
