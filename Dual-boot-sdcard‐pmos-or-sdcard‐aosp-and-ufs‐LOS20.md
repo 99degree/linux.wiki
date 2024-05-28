@@ -1,5 +1,5 @@
 Here is how to prepare sdcard for PMOS and make it boot and results some-what dual boot capable.
-Note that not only PMOS can use this technique, Android boot on sdcard also use this technique.
+Note that not only PMOS can use this technique, Android boot on sdcard also use this technique. Assumed all output ramdisk.img are cpio+gzip format if not, repack into cpio+gz format.
 
 1. Download pmos img from its homepage, select the rpi build (yes, rpi build instead of its cousin davaci or surya).
 1. after unzip that, 2 partitions extracted as file. one is boot.img, another is root.img
@@ -36,7 +36,7 @@ Here are 2 important boot cmdline for pmos to find its root, either put it in cm
 Here are 1 important boot cmdline for Android to find its root, either put it in cmdline or bootconfig.aosp:
 >
     androidboot.boot_device=soc@0/8804000.mmc
-Plz note that LOS20 boot/recovery img is having lz4 ramdisk. So better to unzip and cpio+gzip to re-make a new ramdisk 
+And the difference of aosp/pmos ramdisk is its initramfs + initramfs-extra vs ramdisk.lz4 file. Plz note that LOS20 boot/recovery img is having lz4 ramdisk. So better to unzip and cpio+gzip to re-make a new ramdisk 
 
 Here are suggested files for fw_ramdisk.img both apply for pmos and aosp:
 
