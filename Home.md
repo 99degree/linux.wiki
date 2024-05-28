@@ -23,14 +23,14 @@ kexec support
 special ramdisk arrangement to cope with miatoll fastboot boot
 > https://github.com/99degree/linux/wiki/special-ramdisk-img-arrangement
 
-Prepare dual boot sdcard for pmos/aosp
-> https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
-
 Android boot device and usb concerns
 > https://github.com/99degree/linux/wiki/Android-boot-device-and-usb-gadget/
 
 Dual boot ufs LOS and sdcard pmos/android
 > https://github.com/99degree/linux/wiki/Dual-boot-sdcard%E2%80%90pmos-or-sdcard%E2%80%90aosp-and-ufs%E2%80%90LOS20
+
+Prepare dual boot sdcard for aosp
+> https://github.com/99degree/linux/wiki/fastbootd-on-sd%E2%80%90card-by-miatoll-super.img
 
 ext4-fs-cant-modify issue about ext4-fs-dedup, with its workaround
 > https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
