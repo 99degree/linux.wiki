@@ -17,7 +17,7 @@ fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 Here is a suggestion to get LOS recovery work with sd card.
 
 1. Prepare gptdisk arm64, compile it as static
-2. Prepare all other needed toolings as static arm64 bin, such as debugcc v4l-utile(media-ctl, v4l2-ctl)
+2. Prepare all other needed toolings as static arm64 bin, such as debugcc v4l-utils(media-ctl, v4l2-ctl)
 3. unpack_bootimg with los recovery.img
 4. unpack ramdisk of recovery.img
 5. put all toolings into /system/bin/ also chmod a+x with them
