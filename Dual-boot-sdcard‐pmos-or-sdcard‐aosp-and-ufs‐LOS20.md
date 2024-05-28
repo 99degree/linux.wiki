@@ -24,8 +24,9 @@ General idea is to partition the sdcard with below fastboot listed partition. an
 Here is how to prepare sdcard for PMOS and make it boot and results some-what dual boot capable.
 Note that not only PMOS can use this technique, Android boot on sdcard also use this technique. Assumed all output ramdisk.img are cpio+gzip format if not, repack into cpio+gz format.
 
-1. Download pmos img from its homepage, select the rpi build (yes, rpi build instead of its cousin davaci or surya).
-1. after unzip that, 2 partitions extracted as file. one is boot.img, another is root.img
+1. Download pmos img from its homepage, select the PINE64 PinePhone build (yes, PINE64 PinePhone build instead of its cousin davaci or surya).
+1. after unzip that, a disk img can be mounted by loop device, do losetup /dev/loop3 disk.img
+1. There are 2 partitions extracted as file by dd if=/dev/loop3p1 of=boot.img thus 2 files, is boot.img and root.img
 1. unpack boot.img file, win10 and 7zip is nice tool to use. there are initramfs initramfs-extra, two files.
 1. insert sdcard in pc, prepare with it, for example, 2 partitions. flash boot.img and root.img into sdcard.
 1. prepare kernel with needed drivers builtin
