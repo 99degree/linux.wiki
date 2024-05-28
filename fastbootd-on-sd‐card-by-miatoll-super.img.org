@@ -2,15 +2,31 @@ To cope with original los20 boot.img(with its dedicated init and genuine fstab.q
 
 To easily get a working super.img, one can extract from ufs by adb pull. Another requirement is vbmeta. 
 #+BEGIN_QUOTE
+
 [[https://github.com/99degree/linux/blob/default/super.img][super.img]]
+
 [[https://github.com/99degree/linux/blob/default/vbmeta.img][vbmeta.img]]
 #+END_QUOTE
 
-Download an empty vbmeta.img and do fastboot flash by 
+Download an empty vbmeta.img and do fastboot flash by below to disable avb on existing Android.
 
 #+BEGIN_QUOTE
 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 #+END_QUOTE
+
+Here is a suggestion to get LOS recovery work with sd card.
+
+1. Prepare gptdisk arm64, compile it as static
+2. Prepare all other needed toolings as static arm64 bin, such as debugcc val-utile(media-ctl, v4l2-ctl)
+3. unpack_bootimg with los recovery.img
+4. unpack ramdisk of recovery.img
+5. put all toolings into /system/bin/ also chmod a+x with them
+5. If needed, enable adb too by setting ro.debuggable=1 in prop.default file etc.
+6. pack the android recovery.img, dont forget to change boot cmdline, adding androidboot.boot_device=soc@0/8804000.mmc at first
+7. A 16GB or 32GB sdcard, insert and boot this cust recovery and adb shell with it.
+8. use gptdisk to partition /dev/block/mmcblk2, detail of minimal partitions is in below fastboot output of mine
+9. create those needed partitions.
+10. enter cust recovery's fastbootd, check super partition.
 
 Here is result of fastboot getvar all
 #+BEGIN_EXAMPLE
