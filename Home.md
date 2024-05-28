@@ -29,7 +29,7 @@ Making use of external SD card for dual boot trial
 Android boot device and usb concerns
 > https://github.com/99degree/linux/wiki/Android-boot-device-and-usb-gadget/
 
-ext4 fs cant modify workaround
+ext4-fs-cant-modify issue about ext4-fs-dedup, with its workaround
 > https://github.com/99degree/linux/wiki/ext4-dedup-write-fail
 
 QCOM adsp sound enablement
