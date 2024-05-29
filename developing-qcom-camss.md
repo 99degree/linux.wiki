@@ -144,7 +144,8 @@ Here is the procedure.
     [ 2497.986144] CAM_ERR: CAM-CSIPHY: cam_io_phy_dump: 54 0x00000700:000000000000000c0000000e000000a5
     [ 2497.986153] CAM_ERR: CAM-CSIPHY: cam_io_phy_dump: 54 0x00000710:0000005200000060000000000000000a
     [ 2497.986162] CAM_ERR: CAM-CSIPHY: cam_io_phy_dump: 54 0x00000720:00000000000000000000000400000001
-Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane_number[2] lane_type[D-phy]
+Above shows cmos_id[0x559b], i2c_addr[0x5a], is connected to [csiphy][2], csiphy_lane_number[2], lane_type[D-phy].
+
 Moreover, according to camss code, csiphy enable lane do program CSIPHY_3PH_LNn_CFG5(n) as (0x010 + 0x100 * (n)) where n{[0 1] * 2}
 So the results should be csiphy_lane[0 1], csiphy_clk_lane[7]
 
