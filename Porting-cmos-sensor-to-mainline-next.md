@@ -110,6 +110,7 @@ And the result is:
 	link_f 0x75e2d63100000000, cnt 0x13
 
 Generally match with the dump from camss:
+
 	joyeuse:/config/qcom_camss # cat   acb3000.camss_msm_csiphy2
 	Link_freq(0x8) 0x00000015
 	Link_freq(0x208) 0x00000015
