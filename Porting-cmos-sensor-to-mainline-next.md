@@ -91,29 +91,32 @@ below is a calculation of settle cnt
 	}
 
 And the result is:
-
-	root@DESKTOP-JU1IHIS:~/source# ./a.out
-	link_f 0x1000, cnt 0x35a78
-	link_f 0xa000, cnt 0x55ea
-	link_f 0x64000, cnt 0x8a8
-	link_f 0x3e8000, cnt 0xef
-	link_f 0x2710000, cnt 0x29
-	link_f 0x186a0000, cnt 0x15
-	link_f 0xf4240000, cnt 0x13
-	link_f 0x989680000, cnt 0x13
-	link_f 0x5f5e100000, cnt 0x13
-	link_f 0x3b9aca00000, cnt 0x13
-	link_f 0x2540be400000, cnt 0x13
-	link_f 0x174876e800000, cnt 0x13
-	link_f 0xe8d4a51000000, cnt 0x13
-	link_f 0x9184e72a000000, cnt 0x13
-	link_f 0x5af3107a4000000, cnt 0x13
-	link_f 0x38d7ea4c68000000, cnt 0x13
-	link_f 0x386f26fc10000000, cnt 0x13
-	link_f 0x345785d8a0000000, cnt 0x13
-	link_f 0xb6b3a7640000000, cnt 0x13
-	link_f 0x7230489e80000000, cnt 0x13
-	link_f 0x75e2d63100000000, cnt 0x13
+>
+	link_freq=240000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x1046, timer_period=0x1046, settle_cnt=0x14
+	link_freq=480000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
+	link_freq=512000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x7a1, timer_period=0x1046, settle_cnt=0x11
+	link_freq=600000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x682, timer_period=0x1046, settle_cnt=0x10
+	link_freq=240000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
+	link_freq=480000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x411, timer_period=0x1046, settle_cnt=0xf
+	link_freq=512000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x3d0, timer_period=0x1046, settle_cnt=0xf
+	link_freq=600000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x341, timer_period=0x1046, settle_cnt=0xf
+	link_freq=240000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x1046, timer_period=0xe80, settle_cnt=0x17
+	link_freq=480000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
+	link_freq=512000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x7a1, timer_period=0xe80, settle_cnt=0x14
+	link_freq=600000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x682, timer_period=0xe80, settle_cnt=0x13
+	link_freq=240000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
+	link_freq=480000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x411, timer_period=0xe80, settle_cnt=0x12
+	link_freq=512000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x3d0, timer_period=0xe80, settle_cnt=0x12
+	link_freq=600000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x341, timer_period=0xe80, settle_cnt=0x12
+	link_freq=240000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x1046, timer_period=0xd05, settle_cnt=0x1b
+	link_freq=480000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
+	link_freq=512000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x7a1, timer_period=0xd05, settle_cnt=0x17
+	link_freq=600000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x682, timer_period=0xd05, settle_cnt=0x16
+	link_freq=240000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
+	link_freq=480000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x411, timer_period=0xd05, settle_cnt=0x15
+	link_freq=512000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x3d0, timer_period=0xd05, settle_cnt=0x15
+	link_freq=600000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x341, timer_period=0xd05, settle_cnt=0x15
+	Floating point exception
 
 Generally match with the dump from camss:
 
