@@ -34,55 +34,61 @@ Then apply the pr_info debug log into kernel source and recompile as new one. Re
 ## Calculating settle_cnt for csiphy link_freq
 below is a calculation of settle cnt
 >
-		#include <stdio.h>
-		#include <limits.h>
-		#include <stdlib.h>
-		typedef int u8;
-		typedef int u32;
-		typedef long s64;
+	#include <stdio.h>
+	#include <limits.h>
+	#include <stdlib.h>
+	typedef int u8;
+	typedef int u32;
+	typedef unsigned long long s64;
 
-		static u8 csiphy_settle_cnt_calc(s64 link_freq, u32 timer_clk_rate)
-		{
-				u32 ui; /* ps */
-				u32 timer_period; /* ps */
-				u32 t_hs_prepare_max; /* ps */
-				u32 t_hs_settle; /* ps */
-				u8 settle_cnt;
+	static u8 csiphy_settle_cnt_calc(s64 link_freq, u32 timer_clk_rate, int ui_div)
+	{
+			u32 ui; /* ps */
+			u32 timer_period; /* ps */
+			u32 t_hs_prepare_max; /* ps */
+			u32 t_hs_settle; /* ps */
+			u8 settle_cnt;
 
-				lldiv_t div_d;
+			lldiv_t div_d;
 
-				if (link_freq <= 0)
-						return 0;
+			if (link_freq <= 0)
+					return 0;
 
-				div_d = lldiv(1000000000000LL, link_freq);
-				ui = div_d.quot;
+			div_d = lldiv(1000000000000LL, link_freq);
+			ui = div_d.quot;
 
-				//ui = div_u64(1000000000000LL, link_freq);
-				ui /= 2;
-				t_hs_prepare_max = 85000 + 6 * ui;
-				t_hs_settle = t_hs_prepare_max;
+			//ui = div_u64(1000000000000LL, link_freq);
+			ui /= ui_div;
 
-				div_d = lldiv(1000000000000LL, timer_clk_rate);
-				timer_period = div_d.quot;
-				//timer_period = div(1000000000000LL, timer_clk_rate);
-				settle_cnt = t_hs_settle / timer_period - 6;
+			t_hs_prepare_max = 85000 + 6 * ui;
+			t_hs_settle = t_hs_prepare_max;
 
-				return settle_cnt;
-		}
+			div_d = lldiv(1000000000000LL, timer_clk_rate);
+			timer_period = div_d.quot;
+			//timer_period = div(1000000000000LL, timer_clk_rate);
+			settle_cnt = t_hs_settle / timer_period - 6;
 
-		int main() {
-		   // printf() displays the string inside quotation
+			printf("link_freq=%lld, timer_clk=%d, ldiv_link_freq 0x%llx, ui_div=%d, ui_after=0x%x, timer_period=0x%x, settle_cnt=0x%x \n", link_freq, timer_clk_rate, div_d.quot, ui_div, ui, timer_period, settle_cnt);
 
-		//      s64 link_freq;
-				u32 timer_clk_rate = 300000000;
-				long i=1;
-				u8 cnt;
-				for (long i ; i < ULONG_MAX/2; i*=10) {
-						cnt = csiphy_settle_cnt_calc(i, timer_clk_rate);
-						printf("link_f 0x%lx, cnt 0x%x\n", i, cnt);
-				}
-		   return 0;
-		}
+			return settle_cnt;
+	}
+
+	#define size_of(a) (sizeof(a)/sizeof(a[0]))
+
+	int main() {
+	   // printf() displays the string inside quotation
+
+			s64 link_freq[] = { 240000000, 480000000, 512000000, 600000000} ;
+			u32 timer_clk_rate[] = {240000000, 269333333, 300000000, 0};
+			int i,j,k;
+
+			for (k = 0; k<size_of(timer_clk_rate);k++)
+			for (j = 1; j < 3; j++)
+			for (i = 0; i < size_of(link_freq); i++) {
+					csiphy_settle_cnt_calc(link_freq[i], timer_clk_rate[k], j);
+			}
+			return 0;
+	}
 
 And the result is:
 
