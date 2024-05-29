@@ -92,31 +92,30 @@ below is a calculation of settle cnt
 
 And the result is:
 >
-	link_freq=240000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x1046, timer_period=0x1046, settle_cnt=0x14
-	link_freq=480000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
-	link_freq=512000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x7a1, timer_period=0x1046, settle_cnt=0x11
-	link_freq=600000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x682, timer_period=0x1046, settle_cnt=0x10
-	link_freq=240000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
-	link_freq=480000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x411, timer_period=0x1046, settle_cnt=0xf
-	link_freq=512000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x3d0, timer_period=0x1046, settle_cnt=0xf
-	link_freq=600000000, timer_clk=240000000, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x341, timer_period=0x1046, settle_cnt=0xf
-	link_freq=240000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x1046, timer_period=0xe80, settle_cnt=0x17
-	link_freq=480000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
-	link_freq=512000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x7a1, timer_period=0xe80, settle_cnt=0x14
-	link_freq=600000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x682, timer_period=0xe80, settle_cnt=0x13
-	link_freq=240000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
-	link_freq=480000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x411, timer_period=0xe80, settle_cnt=0x12
-	link_freq=512000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x3d0, timer_period=0xe80, settle_cnt=0x12
-	link_freq=600000000, timer_clk=269333333, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x341, timer_period=0xe80, settle_cnt=0x12
-	link_freq=240000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x1046, timer_period=0xd05, settle_cnt=0x1b
-	link_freq=480000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
-	link_freq=512000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x7a1, timer_period=0xd05, settle_cnt=0x17
-	link_freq=600000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x682, timer_period=0xd05, settle_cnt=0x16
-	link_freq=240000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
-	link_freq=480000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x411, timer_period=0xd05, settle_cnt=0x15
-	link_freq=512000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x3d0, timer_period=0xd05, settle_cnt=0x15
-	link_freq=600000000, timer_clk=300000000, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x341, timer_period=0xd05, settle_cnt=0x15
-	Floating point exception
+	link_freq=240000000, timer_clk=240000000, t_hs_settle=0x1adac, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x1046, timer_period=0x1046, settle_cnt=0x14
+	link_freq=480000000, timer_clk=240000000, t_hs_settle=0x17cda, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
+	link_freq=512000000, timer_clk=240000000, t_hs_settle=0x179ce, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x7a1, timer_period=0x1046, settle_cnt=0x11
+	link_freq=600000000, timer_clk=240000000, t_hs_settle=0x17314, ldiv_link_freq 0x1046, ui_div=1, ui_after=0x682, timer_period=0x1046, settle_cnt=0x10
+	link_freq=240000000, timer_clk=240000000, t_hs_settle=0x17cda, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x823, timer_period=0x1046, settle_cnt=0x11
+	link_freq=480000000, timer_clk=240000000, t_hs_settle=0x1646e, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x411, timer_period=0x1046, settle_cnt=0xf
+	link_freq=512000000, timer_clk=240000000, t_hs_settle=0x162e8, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x3d0, timer_period=0x1046, settle_cnt=0xf
+	link_freq=600000000, timer_clk=240000000, t_hs_settle=0x15f8e, ldiv_link_freq 0x1046, ui_div=2, ui_after=0x341, timer_period=0x1046, settle_cnt=0xf
+	link_freq=240000000, timer_clk=269333333, t_hs_settle=0x1adac, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x1046, timer_period=0xe80, settle_cnt=0x17
+	link_freq=480000000, timer_clk=269333333, t_hs_settle=0x17cda, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
+	link_freq=512000000, timer_clk=269333333, t_hs_settle=0x179ce, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x7a1, timer_period=0xe80, settle_cnt=0x14
+	link_freq=600000000, timer_clk=269333333, t_hs_settle=0x17314, ldiv_link_freq 0xe80, ui_div=1, ui_after=0x682, timer_period=0xe80, settle_cnt=0x13
+	link_freq=240000000, timer_clk=269333333, t_hs_settle=0x17cda, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x823, timer_period=0xe80, settle_cnt=0x14
+	link_freq=480000000, timer_clk=269333333, t_hs_settle=0x1646e, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x411, timer_period=0xe80, settle_cnt=0x12
+	link_freq=512000000, timer_clk=269333333, t_hs_settle=0x162e8, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x3d0, timer_period=0xe80, settle_cnt=0x12
+	link_freq=600000000, timer_clk=269333333, t_hs_settle=0x15f8e, ldiv_link_freq 0xe80, ui_div=2, ui_after=0x341, timer_period=0xe80, settle_cnt=0x12
+	link_freq=240000000, timer_clk=300000000, t_hs_settle=0x1adac, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x1046, timer_period=0xd05, settle_cnt=0x1b
+	link_freq=480000000, timer_clk=300000000, t_hs_settle=0x17cda, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
+	link_freq=512000000, timer_clk=300000000, t_hs_settle=0x179ce, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x7a1, timer_period=0xd05, settle_cnt=0x17
+	link_freq=600000000, timer_clk=300000000, t_hs_settle=0x17314, ldiv_link_freq 0xd05, ui_div=1, ui_after=0x682, timer_period=0xd05, settle_cnt=0x16
+	link_freq=240000000, timer_clk=300000000, t_hs_settle=0x17cda, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x823, timer_period=0xd05, settle_cnt=0x17
+	link_freq=480000000, timer_clk=300000000, t_hs_settle=0x1646e, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x411, timer_period=0xd05, settle_cnt=0x15
+	link_freq=512000000, timer_clk=300000000, t_hs_settle=0x162e8, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x3d0, timer_period=0xd05, settle_cnt=0x15
+	link_freq=600000000, timer_clk=300000000, t_hs_settle=0x15f8e, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x341, timer_period=0xd05, settle_cnt=0x15
 
 Generally match with the dump from camss:
 
