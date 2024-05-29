@@ -117,6 +117,8 @@ And the result is:
 	link_freq=512000000, timer_clk=300000000, t_hs_settle=0x162e8, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x3d0, timer_period=0xd05, settle_cnt=0x15
 	link_freq=600000000, timer_clk=300000000, t_hs_settle=0x15f8e, ldiv_link_freq 0xd05, ui_div=2, ui_after=0x341, timer_period=0xd05, settle_cnt=0x15
 
+Clearly shows that t_hs_settle is domainant with constant 85000.
+
 Generally match with the dump from camss:
 
 	joyeuse:/config/qcom_camss # cat   acb3000.camss_msm_csiphy2
