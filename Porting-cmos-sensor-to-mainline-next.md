@@ -144,5 +144,8 @@ Generally match with the dump from camss:
 	CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(9) 0x00000040
 	CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(10) 0x00000004
 
-## Actual dump of s5k5e9 sensor from Android env
+## Actual log dump of s5k5e9 sensor from Android env
 https://github.com/99degree/linux/wiki/s5k5e9-android-log
+
+grab from ab log dump there are initial reg writes, exposure control, framelength etc.
+    grep "cam_cci_data_queue: 738"
