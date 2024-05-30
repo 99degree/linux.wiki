@@ -44,24 +44,25 @@ Assumed sensor driver is up and capable to output frame. Here are some info that
 stride length is every line of pic, got some padding. Set correct stride value otherwise distorted pattern.
 
 Stride value can obtain from yavta running log. Here is an example.
-	Device /dev/video0 opened.
-	Device `Qualcomm Camera Subsystem' on `platform:acb3000.camss' (driver 'qcom-camss') supports video, capture, with mplanes.
-	Video format set: SRGGB10P (41415270) 2592x1944 field none, 1 planes:
-	 * Stride 3248, buffer size 6314112
-	Video format: SRGGB10P (41415270) 2592x1944 field none, 1 planes:
-	 * Stride 3248, buffer size 6314112
-	3 buffers requested.
-	length: 1 offset: 4147991128 timestamp type/source: mono/EoF
-	Buffer 0/0 mapped at address 0xfcaa71600000.
-	length: 1 offset: 4147991128 timestamp type/source: mono/EoF
-	Buffer 1/0 mapped at address 0xfcaa70e08000.
-	length: 1 offset: 4147991128 timestamp type/source: mono/EoF
-	Buffer 2/0 mapped at address 0xfcaa70610000.
-	0 (0) [-] none 0 6314112 B 3778.180143 3778.182266 10.922 fps ts mono/EoF
-	1 (1) [-] none 1 6314112 B 3778.212588 3778.402065 30.821 fps ts mono/EoF
-	2 (2) [-] none 2 6314112 B 3778.245863 3778.487352 30.053 fps ts mono/EoF
-	Captured 3 frames in 0.398766 seconds (7.523197 fps, 0.000000 B/s).
-	3 buffers released.
+>
+		Device /dev/video0 opened.
+		Device `Qualcomm Camera Subsystem' on `platform:acb3000.camss' (driver 'qcom-camss') supports video, capture, with mplanes.
+		Video format set: SRGGB10P (41415270) 2592x1944 field none, 1 planes:
+		 * Stride 3248, buffer size 6314112
+		Video format: SRGGB10P (41415270) 2592x1944 field none, 1 planes:
+		 * Stride 3248, buffer size 6314112
+		3 buffers requested.
+		length: 1 offset: 4147991128 timestamp type/source: mono/EoF
+		Buffer 0/0 mapped at address 0xfcaa71600000.
+		length: 1 offset: 4147991128 timestamp type/source: mono/EoF
+		Buffer 1/0 mapped at address 0xfcaa70e08000.
+		length: 1 offset: 4147991128 timestamp type/source: mono/EoF
+		Buffer 2/0 mapped at address 0xfcaa70610000.
+		0 (0) [-] none 0 6314112 B 3778.180143 3778.182266 10.922 fps ts mono/EoF
+		1 (1) [-] none 1 6314112 B 3778.212588 3778.402065 30.821 fps ts mono/EoF
+		2 (2) [-] none 2 6314112 B 3778.245863 3778.487352 30.053 fps ts mono/EoF
+		Captured 3 frames in 0.398766 seconds (7.523197 fps, 0.000000 B/s).
+		3 buffers released.
 
 ## Calculating settle_cnt for csiphy link_freq 
 below is a calculation of settle cnt, it might not needed at least sm7125 is using the calculated value, not the one using custom settle_cnt from vendor binary atm. 
