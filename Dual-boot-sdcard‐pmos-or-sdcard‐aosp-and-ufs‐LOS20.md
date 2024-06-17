@@ -57,6 +57,11 @@ Here are 2 important boot cmdline for pmos to find its root, either put it in cm
      pmos_boot=/dev/block/mmcblk2p1
      pmos_root=/dev/block/mmcblk2p2
 
+Another method to locate root partition is make sure mmc is gpt enabled (by gdisk util) and make sure below as partition name:
+>
+     pmOS_root
+     pmOS_boot
+
 Here are 1 important boot cmdline for Android to find its root, either put it in cmdline or bootconfig.aosp:
 >
     androidboot.boot_device=soc@0/8804000.mmc
