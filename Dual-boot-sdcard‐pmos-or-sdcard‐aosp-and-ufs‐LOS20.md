@@ -2,6 +2,14 @@ To enable dual boot, here is a pre-requisite. Since that bootloader will append 
 
 Workaround is to erase dtbo partition and modify los20 boot.img and exchange with a cust build full-fledge dtb(joyeuse.dtb) for particular base dtb(atoll-idp-ab.dtb) as result.  
 
+# Prepare cust kernel
+Build your own kernel is prefered. A github action built kernel, which is untested, is also available
+https://github.com/99degree/postmarket-nightly-builds/actions
+
+The downloaded file xiaomi-joyeuse-boot.img have all the needed for booting pmOS. Check below wiki for detail
+https://github.com/99degree/postmarket-nightly-builds/wiki/Boot-image-manipulation
+
+
 # Prepare joyeuse los boot.img
 Below is suggested procedure for custom boot.img to elimiate the dependency to dtbo partition. Since "fastboot boot" also apply above bootloader mechanism so is a blocker for dual boot sdcard OS and/or custom recovery image
 1. clone the kernel from https://github.com/LineageOS/android_kernel_xiaomi_sm6250 _OR_ https://github.com/99degree/android_kernel_xiaomi_sm6250/commits/lineage-20/
