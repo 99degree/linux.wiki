@@ -15,3 +15,6 @@ website. Here are device tree extract of various variants.
 	qcom,board-id = <0x40022 1>;
 
 So if using joyeuse dts for gram, above dts property need to change accordingly.
+
+Just in-case people are not familar with booting mainline linux, here is the tips for it.
+> fastboot erase dtbo
