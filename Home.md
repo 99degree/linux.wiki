@@ -2,6 +2,9 @@ Welcome to the linux porting wiki!
 
 Below are some wiki for porting kernel to msm soc
 
+Xiaomi Miatoll device tree info
+> https://github.com/99degree/linux/wiki/Xiaomi-Miatoll-device-variant-list
+
 I2C addr dump for gpios
 > https://github.com/99degree/linux/wiki/I2C-addr-dump-for-gpios
 
