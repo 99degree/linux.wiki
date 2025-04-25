@@ -17,11 +17,11 @@ There is no official image nor custom image atm. If you wanna to make your own, 
  - if everything is getting fine, then flash u-boot into ufs boot partition
  - since Linaro img have a problem that missing mapper.minigbm.so file so ui fail. My approach is to extract this file from step 3 vendor.img
  - create a 128M ext4 partition file, named odm.img then copy vendor.img/odm/* to this odm.img, also put this mapper.minigbm.so into /lib64/hw/
- - put init.qcom.rc init odm.img/etc/init/
- - put fstab.db845c into odm.img/etc/
+ - put [init.db845.rc](https://github.com/99degree/linux/blob/default/init.db845c.rc) init odm.img/etc/init/
+ - put [fstab.db845c](https://github.com/99degree/linux/blob/default/fstab.db845c) into odm.img/etc/
  - use lineageos recovery, modify boot cmd with androidboot.boot_devices=soc/8804000.sdhci to boot into recovery, then enter fastbootd
  - in fastbootd, fastboot getvar all can show the super partition inf of sdcard. if not, it is working with ufs then reboot to lineageos recovery and retry.
  - if everything is fine, do fastboot.exe create-logical-partition odm 16384 flash odm odm.img
- - modify new_boot.img for fstab.qcom fstab.default, add one more entry for odm partition. test it with u-boot fastboot boot cmd, if everything is fine, flash again new_boot.img into boot1.img
+ - modify new_boot.img for fstab.qcom fstab.default, add one more entry for odm partition. test it with u-boot fastboot boot cmd, if everything is fine, flash again new_boot.img into boot1 partition
  - now u-boot can cancel fastboot by fastboot continue and then do manual boot, search boot partition and chainload.
 
