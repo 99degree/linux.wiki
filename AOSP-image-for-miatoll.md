@@ -20,7 +20,7 @@ There is no official image nor custom image atm. If you wanna to make your own, 
  - put [init.db845.rc](https://github.com/99degree/linux/blob/default/init.db845c.rc) init odm.img/etc/init/
  - put [fstab.db845c](https://github.com/99degree/linux/blob/default/fstab.db845c) into odm.img/etc/
  - use lineageos recovery, modify boot cmd with androidboot.boot_devices=soc/8804000.sdhci to boot into recovery, then enter fastbootd
- - in fastbootd, fastboot getvar all can show the super partition inf of sdcard. if not, it is working with ufs then reboot to lineageos recovery and retry.
+ - in fastbootd, fastboot getvar all can show the super partition inf of sdcard. if not, it is highly likely working with ufs which is not what we want. then reboot to lineageos recovery and retry.
  - if everything is fine, do fastboot.exe create-logical-partition odm 16384 flash odm odm.img
  - modify new_boot.img for fstab.qcom fstab.default, add one more entry for odm partition. test it with u-boot fastboot boot cmd, if everything is fine, flash again new_boot.img into boot1 partition
  - now u-boot can cancel fastboot by fastboot continue and then do manual boot, search boot partition and chainload.
