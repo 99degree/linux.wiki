@@ -7,7 +7,7 @@ There is no official image nor custom image atm. If you wanna to make your own, 
  - Buy a 16GB or 32 GB micro-sd (SDXC) and partition as stated in [here](https://github.com/99degree/u-boot/issues/6)
  - Download LineageOS recovery/boot img
  - Prepare sdcard by this [tutorial](https://github.com/99degree/u-boot/issues/4) or by u-boot
- - prepare linaro aosp img, since downloaded super.img might be in sparse format, so use [simg2img](https://github.com/anestisb/android-simg2img) to expand it.
+ - prepare linaro aosp img, since downloaded super.img might be in sparse format, check by file super.img will tell if file is sparse img. so use [simg2img](https://github.com/anestisb/android-simg2img) to expand it.
  - Boot into u-boot and flash super.img into super partition, here is another way to do so, check below.
  - prepare new_boot.img by linaro ramdisk.img, with the kernel/dtb from step 2, unpack ramdisk.img, copy fstab.qcom to fstab.default. Another way is to modify lineageos boot.img, replace kernel/dtb, copy fstab file from linaro ramdisk into new ramdisk. Make sure super.img is slotselect then fstab also need slotselect option.
  - Optionally prepare original LineageOS boot.img for dual boot old/original LineageOS.
