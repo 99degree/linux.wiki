@@ -138,3 +138,22 @@
 (bootloader) soc124: unknown
 (bootloader) soc125: unknown
 (bootloader) soc126: unknown
+
+in
+cat: /sys/class/gpio/gpio1263/direction: No such file or directory
+cat: /sys/class/gpio/gpio1264/direction: No such file or directory
+in
+in
+cat: /sys/class/gpio/gpio1267/direction: No such file or directory
+in
+cat: /sys/class/gpio/gpio1269/direction: No such file or directory
+cat: /sys/class/gpio/gpio1270/direction: No such file or directory
+in
+in
+cat: /sys/class/gpio/gpio1273/direction: No such file or directory
+in
+in
+in
+in
+in
+in
