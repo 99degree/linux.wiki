@@ -1,0 +1,42 @@
+Here is a finding. QCOM bootloader in joyeuse phone is capable of dealing multiple dtb concat.
+
+Conclusion:
+Preparing as many dummy dts with different qcom,msm-id and qcom,board-id and concat together, this will bypass
+the need of said multiple prop value and best match for u-boot chainload.
+
+the concat test.dtb start with <0x10022 1>, so hit or miss, eventually presented by <0x50022 1>
+
+experiment:
+prepare many dts file with different qcom,board-id, aka, <0x10022 1> to <0x60022 1> and cp *.dtb >> test.dtb
+dtc -I dtb test.dtb |less 
+and as below:
+// SPDX-License-Identifier: GPL-2.0
+
+/dts-v1/;
+
+/ {
+        qcom,msm-id = <443 0x0>;
+        qcom,board-id = <0x10022 1>;
+...
+my device boot u-boot and shows:
+(bootloader) Core:  167 devices, 30 uclasses, devicetree: fit
+(bootloader) MMC:   mmc@8804000: 2
+(bootloader) Loading Environment from nowhere... OK
+(bootloader) In:    serial,button-kbd
+(bootloader) Out:   serial,vidconsole
+(bootloader) Err:   serial,vidconsole
+(bootloader) Model: Xiaomi Redmi Note 9S
+(bootloader) Net:   No ethernet found.
+(bootloader)
+(bootloader) fastboot waiting...
+(bootloader) Working FDT set to a8fc2000
+(bootloader) / {
+(bootloader)    qcom,msm-id = <0x000001bb 0x00000000>;
+(bootloader)    qcom,board-id = <0x00050022 0x00000001>;
+(bootloader)    #address-cells = <0x00000002>;
+(bootloader)    #size-cells = <0x00000002>;
+(bootloader)    memory {
+(bootloader)    };
+(bootloader)    chosen {
+(bootloader)    };
+(bootloader) };
