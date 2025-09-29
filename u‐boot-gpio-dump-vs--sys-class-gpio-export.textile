@@ -1,19 +1,21 @@
+<h1> Intro </h1>
 To obtain below result, you need to download a precompiled u-boot and perform below procedure.
 
-# Download u-boot
-https://github.com/99degree/u-boot/actions/workflows/build-images.yml
-use build #21 and up.
+<h2> Download u-boot </h2>
+Use "latest u-boot build":https://github.com/99degree/u-boot/actions/workflows/build-images.yml to perform dump
+at least use build "#21":https://github.com/99degree/u-boot/actions/runs/18092887484 and up to support gpio util and pm6150(l) gpio dump.
 
-# Prepare joyeuse/curtana/gram/excalibur machine (YOUR_OWN_RISK)
-bash# fastboot reboot bootloader || true && adb reboot bootloader
-bash# fastboot erase dtbo && echo very risky and you need to flash back later
-bash# fastboot reboot bootloader
-bash# fastboot boot u-boot.img
+<h2> Prepare machine </h2>
+<h3> apply to joyeuse/curtana/gram/excalibur machine (YOUR_OWN_RISK) </h3>
+bash# *fastboot reboot bootloader || true && adb reboot bootloader* </br>
+bash# *fastboot erase dtbo && echo very risky and you need to flash back later* </br>
+bash# *fastboot reboot bootloader* </br>
+bash# *fastboot boot u-boot.img* </br>
 and u-boot shows up.
 
-# get gpio status
-bash# fastboot oem run'gpio status -a'
-bash# fastboot oem console
+<h2> get gpio status </h2>
+bash# *fastboot oem run'gpio status -a'* </br>
+bash# *fastboot oem console* </br>
 
 (bootloader) Core:  167 devices, 30 uclasses, devicetree: fit
 (bootloader) WDT:   Started watchdog@17c10000 with servicing every 1000m
@@ -207,7 +209,7 @@ bash# fastboot oem console
 (bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
 (bootloader) 80 was not queued to ep1in-bulk
 
-# recovery adb operation result
+<h2> recovery adb operation result </h2>
 in
 cat: /sys/class/gpio/gpio1263/direction: No such file or directory
 cat: /sys/class/gpio/gpio1264/direction: No such file or directory
