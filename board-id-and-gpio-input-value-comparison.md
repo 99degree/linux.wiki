@@ -29,17 +29,17 @@ curtana/joyeuse/gram/excalibur
 __EMPTY__
 
 joyeuse with novatek nt36675-tianma panel
->     (bootloader) Bank pmic:
->    (bootloader) pmic0: input: 0 [ ]
->    (bootloader) pmic1: input: 1 [x] key-vol-up.gpios
->    (bootloader) pmic2: output: 0 [ ]
->    (bootloader) pmic3: input: 0 [ ]
->    (bootloader) pmic4: input: 0 [ ]
->    (bootloader) pmic5: input: 0 [ ]
->    (bootloader) pmic6: input: 0 [ ]
->    (bootloader) pmic7: input: 0 [ ]
->    (bootloader) pmic8: input: 0 [ ]
->    (bootloader) pmic9: input: 0 [ ]
->    (bootloader) pmic10: input: 0 [ ]
->    (bootloader) pmic11: input: 0 [ ]
+>    (bootloader) Bank pmic: \
+>    (bootloader) pmic0: input: 0 [ ]\
+>    (bootloader) pmic1: input: 1 [x] key-vol-up.gpios \
+>    (bootloader) pmic2: output: 0 [ ] \
+>    (bootloader) pmic3: input: 0 [ ] \
+>    (bootloader) pmic4: input: 0 [ ] \
+>    (bootloader) pmic5: input: 0 [ ] \
+>    (bootloader) pmic6: input: 0 [ ] \
+>    (bootloader) pmic7: input: 0 [ ] \
+>    (bootloader) pmic8: input: 0 [ ] \
+>    (bootloader) pmic9: input: 0 [ ] \
+>    (bootloader) pmic10: input: 0 [ ] \
+>    (bootloader) pmic11: input: 0 [ ] \
 
