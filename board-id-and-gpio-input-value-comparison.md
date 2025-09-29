@@ -41,5 +41,5 @@ joyeuse with novatek nt36675-tianma panel
 >    (bootloader) pmic8: input: 0 [ ] \
 >    (bootloader) pmic9: input: 0 [ ] \
 >    (bootloader) pmic10: input: 0 [ ] \
->    (bootloader) pmic11: input: 0 [ ] \
+>    (bootloader) pmic11: input: 0 [ ] 
 
