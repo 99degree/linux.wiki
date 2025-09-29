@@ -1,15 +1,53 @@
-(bootloader) Core:  162 devices, 29 uclasses, devicetree: fit
-(bootloader) MMC:   Reset 0x1 never completed
-(bootloader) mmc@8804000: 2
+To obtain below result, you need to download a precompiled u-boot and perform below procedure.
+
+# Download u-boot
+https://github.com/99degree/u-boot/actions/workflows/build-images.yml
+use build #21 and up.
+
+# Prepare joyeuse/curtana/gram/excalibur machine (YOUR_OWN_RISK)
+bash# fastboot reboot bootloader || true && adb reboot bootloader
+bash# fastboot erase dtbo && echo very risky and you need to flash back later
+bash# fastboot reboot bootloader
+bash# fastboot boot u-boot.img
+and u-boot shows up.
+
+# get gpio status
+bash# fastboot oem run'gpio status -a'
+bash# fastboot oem console
+
+(bootloader) Core:  167 devices, 30 uclasses, devicetree: fit
+(bootloader) WDT:   Started watchdog@17c10000 with servicing every 1000m
+(bootloader) s (30s timeout)
+(bootloader) MMC:   mmc@8804000: 2
 (bootloader) Loading Environment from nowhere... OK
-(bootloader) Button key-vol-up failed to probe
 (bootloader) In:    serial,button-kbd
 (bootloader) Out:   serial,vidconsole
 (bootloader) Err:   serial,vidconsole
-(bootloader) Model: Xiaomi Redmi Note 9S
+(bootloader) Model: Xiaomi Redmi Note 9 Pro (Global)
+(bootloader) qcom-ufshcd ufshc@1d84000: ufs_qcom_power_up_sequence: Unab
+(bootloader) le to get QMP ufs phy, ret = -19
+(bootloader) qcom-ufshcd ufshc@1d84000: Controller enable failed
+(bootloader) qcom-ufshcd ufshc@1d84000: Host controller enable failed
+(bootloader) qcom-ufshcd ufshc@1d84000: ufshcd_probe() failed, ret:-5
 (bootloader) Net:   No ethernet found.
 (bootloader)
 (bootloader) fastboot waiting...
+(bootloader) missing slot suffix
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
+(bootloader) gpio - query and control gpio pins
+(bootloader)
+(bootloader) Usage:
+(bootloader) gpio <input|set|clear|toggle> <pin>
+(bootloader)     - input/set/clear/toggle the specified pin
+(bootloader) gpio status [-a] [<bank> | <pin>]  - show [all/claimed] GPI
+(bootloader) Os
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
 (bootloader) Bank soc:
 (bootloader) soc0: unknown
 (bootloader) soc1: unknown
@@ -19,7 +57,7 @@
 (bootloader) soc5: input: 0 [ ]
 (bootloader) soc6: input: 0 [ ]
 (bootloader) soc7: input: 1 [ ]
-(bootloade@) soc8: output: 1 [ ]
+(bootloader) soc8: output: 1 [ ]
 (bootloader) soc9: input: 0 [ ]
 (bootloader) soc10: input: 0 [ ]
 (bootloader) soc11: input: 0 [ ]
@@ -55,7 +93,7 @@
 (bootloader) soc41: input: 0 [ ]
 (bootloader) soc42: input: 0 [ ]
 (bootloader) soc43: input: 0 [ ]
-(bootloade@) soc44: output: 1 [ ]
+(bootloader) soc44: output: 1 [ ]
 (bootloader) soc45: input: 0 [ ]
 (bootloader) soc46: input: 1 [ ]
 (bootloader) soc47: input: 1 [ ]
@@ -63,13 +101,13 @@
 (bootloader) soc49: input: 0 [ ]
 (bootloader) soc50: input: 0 [ ]
 (bootloader) soc51: input: 0 [ ]
-(bootloade@) soc52: input: 0 [ ]
+(bootloader) soc52: input: 0 [ ]
 (bootloader) soc53: input: 1 [ ]
 (bootloader) soc54: input: 0 [ ]
 (bootloader) soc55: input: 0 [ ]
 (bootloader) soc56: input: 0 [ ]
 (bootloader) soc57: input: 1 [ ]
-(bootloade@) soc58: input: 0 [ ]
+(bootloader) soc58: input: 0 [ ]
 (bootloader) soc59: unknown
 (bootloader) soc60: unknown
 (bootloader) soc61: unknown
@@ -97,10 +135,10 @@
 (bootloader) soc83: input: 0 [ ]
 (bootloader) soc84: input: 0 [ ]
 (bootloader) soc85: input: 0 [ ]
-(bootloade@) soc86: input: 0 [ ]
-(bootloade@) soc87: input: 0 [ ]
-(bootloade@) soc88: input: 0 [ ]
-(bootloade@) soc89: input: 0 [ ]
+(bootloader) soc86: input: 0 [ ]
+(bootloader) soc87: input: 0 [ ]
+(bootloader) soc88: input: 0 [ ]
+(bootloader) soc89: input: 0 [ ]
 (bootloader) soc90: input: 0 [ ]
 (bootloader) soc91: output: 0 [ ]
 (bootloader) soc92: input: 0 [ ]
@@ -138,7 +176,38 @@
 (bootloader) soc124: unknown
 (bootloader) soc125: unknown
 (bootloader) soc126: unknown
+(bootloader)
+(bootloader) Bank pmic:
+(bootloader) pmic0: input: 0 [ ]
+(bootloader) pmic1: input: 0 [ ]
+(bootloader) pmic2: input: 0 [ ]
+(bootloader) pmic3: input: 0 [ ]
+(bootloader) pmic4: input: 0 [ ]
+(bootloader) pmic5: input: 0 [ ]
+(bootloader) pmic6: output: 0 [ ]
+(bootloader) pmic7: input: 0 [ ]
+(bootloader) pmic8: output: 0 [ ]
+(bootloader) pmic9: output: 0 [ ]
+(bootloader)
+(bootloader) Bank pmic:
+(bootloader) pmic0: input: 0 [ ]
+(bootloader) pmic1: input: 1 [x] key-vol-up.gpios
+(bootloader) pmic2: output: 0 [ ]
+(bootloader) pmic3: input: 0 [ ]
+(bootloader) pmic4: input: 0 [ ]
+(bootloader) pmic5: input: 0 [ ]
+(bootloader) pmic6: input: 0 [ ]
+(bootloader) pmic7: input: 0 [ ]
+(bootloader) pmic8: input: 0 [ ]
+(bootloader) pmic9: input: 0 [ ]
+(bootloader) pmic10: input: 0 [ ]
+(bootloader) pmic11: input: 0 [ ]
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
+(bootloader) dwc3-generic-peripheral usb@a600000: request 00000001efe210
+(bootloader) 80 was not queued to ep1in-bulk
 
+# recovery adb operation result
 in
 cat: /sys/class/gpio/gpio1263/direction: No such file or directory
 cat: /sys/class/gpio/gpio1264/direction: No such file or directory
